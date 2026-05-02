@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juba Farms — Pure Camel Milk. Delivered Fresh.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg:           #030810;
+      --bg-2:         #050d1e;
+      --bg-3:         #0a1628;
+      --brand-blue:   #2551A4;
+      --electric:     #4A8EFF;
+      --brand-orange: #D4822A;
+      --neon-orange:  #FF8B3A;
+      --brand-tan:    #D0C39C;
+      --gold:         #E8C780;
+      --cyan:         #00D4FF;
+      --text:         rgba(255,255,255,0.9);
+      --text-muted:   rgba(255,255,255,0.55);
+      --text-dim:     rgba(255,255,255,0.28);
+      --glass:        rgba(255,255,255,0.035);
+      --glass-hover:  rgba(255,255,255,0.065);
+      --glass-border: rgba(74,122,239,0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── GLOBAL GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(74,122,239,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,122,239,0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ══════════════════════════════════
+       NAVIGATION
+    ══════════════════════════════════ */
+    #nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 500;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      background: rgba(3,8,16,0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(74,122,239,0.1);
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+    #nav.scrolled {
+      border-color: rgba(74,122,239,0.22);
+      box-shadow: 0 4px 50px rgba(0,0,0,0.5), 0 1px 0 rgba(74,122,239,0.15);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    /* Logo blends into dark nav perfectly */
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(74,122,239,0.55));
+      opacity: 0.92;
+      transition: opacity 0.2s, filter 0.2s;
+    }
+    .nav-logo:hover img {
+      opacity: 1;
+      filter: brightness(0) invert(1) drop-shadow(0 0 16px rgba(74,122,239,0.8));
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(to right, var(--electric), var(--gold));
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.5rem;
+      background: var(--electric);
+      color: white;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 22px rgba(74,122,239,0.4);
+    }
+    .nav-cta:hover {
+      background: #3A6FEE;
+      transform: translateY(-1px);
+      box-shadow: 0 0 34px rgba(74,122,239,0.6);
+    }
+    .nav-cta:active { transform: translateY(0); }
+    .nav-cta:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+
+    /* Hamburger */
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.25rem; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: rgba(255,255,255,0.75); margin: 5px 0;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; width: 100%;
+      background: rgba(3,8,16,0.97); backdrop-filter: blur(24px);
+      padding: 1.5rem 2rem 2rem;
+      border-bottom: 1px solid rgba(74,122,239,0.15); z-index: 499;
+      flex-direction: column; gap: 1.25rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 0.83rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); text-decoration: none;
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(74,122,239,0.1);
+    }
+    .mobile-menu a:hover { color: white; }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #030810;
+    }
+
+    /* Stars canvas — sits above video, below content */
+    #stars-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Full-cover YouTube video background */
+    .hero-video-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .hero-video-bg iframe {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 177.78vh; height: 100vh; min-width: 100%; min-height: 56.25vw; border: none;
+    }
+
+    /* Cinematic multi-layer overlay */
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(3,8,16,0.94) 0%, rgba(3,8,16,0.58) 50%, rgba(3,8,16,0.3) 100%),
+        linear-gradient(to top,   rgba(3,8,16,0.95) 0%, rgba(3,8,16,0.4) 35%, transparent 60%),
+        linear-gradient(to bottom, rgba(3,8,16,0.55) 0%, transparent 25%);
+    }
+
+    /* Tech grid mask — visible on left where content is */
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(74,122,239,0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,122,239,0.09) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.6) 0%, transparent 55%);
+      mask-image: linear-gradient(to right, rgba(0,0,0,0.6) 0%, transparent 55%);
+    }
+
+    /* Radial blue atmospheric glow */
+    .hero-glow {
+      position: absolute; top: 20%; left: -8%; width: 55%; height: 70%;
+      background: radial-gradient(ellipse, rgba(37,81,164,0.22) 0%, transparent 65%);
+      z-index: 2; pointer-events: none;
+    }
+
+    /* Bottom fade */
+    .hero-fade-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 35%;
+      background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+      z-index: 3; pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 4;
+      max-width: 1200px; margin: 0 auto;
+      padding: 9rem 2rem 10rem; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 36px; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent); flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 5.8vw, 6rem);
+      font-weight: 700; line-height: 1.0; letter-spacing: -0.02em;
+      color: #ffffff; margin-bottom: 1.75rem;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.6), 0 0 80px rgba(74,122,239,0.12);
+    }
+    .hero-h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--neon-orange) 60%, var(--gold) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradText 4s linear infinite;
+    }
+    @keyframes gradText {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-sub {
+      font-size: 0.93rem; line-height: 1.95;
+      color: rgba(255,255,255,0.6); max-width: 440px; margin-bottom: 2.75rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    /* ── HERO ORB ── */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .orb-ring {
+      position: relative; width: 460px; height: 460px;
+    }
+    /* Soft radial glow behind orb */
+    .orb-ring::before {
+      content: ''; position: absolute; inset: -20px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,122,239,0.14) 0%, rgba(255,139,58,0.07) 45%, transparent 70%);
+    }
+    /* Animated gradient border ring */
+    .orb-ring-border {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--electric), var(--neon-orange), var(--gold), var(--cyan), var(--electric)
+      );
+      padding: 2px;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinRing 8s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    /* Inner ring */
+    .orb-ring-inner {
+      position: absolute; inset: 16px; border-radius: 50%;
+      border: 1px solid rgba(74,122,239,0.15);
+    }
+    .orb-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orb-inner img {
+      width: 330px; height: 330px; object-fit: contain;
+      filter: drop-shadow(0 0 50px rgba(74,122,239,0.45)) drop-shadow(0 8px 30px rgba(0,0,0,0.7)) brightness(1.05);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+    .orb-badge {
+      position: absolute; right: -10px; bottom: 60px;
+      background: rgba(5,13,30,0.88); backdrop-filter: blur(16px);
+      border: 1px solid rgba(74,122,239,0.3);
+      padding: 0.85rem 1.25rem; display: flex; align-items: center; gap: 0.75rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+      animation: float 6s ease-in-out infinite reverse;
+    }
+    .orb-badge-icon {
+      width: 34px; height: 34px;
+      background: rgba(74,122,239,0.15); border: 1px solid rgba(74,122,239,0.3);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .orb-badge-text strong { display: block; font-size: 0.73rem; font-weight: 700; color: white; letter-spacing: 0.05em; }
+    .orb-badge-text span  { font-size: 0.6rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; }
+    .orb-badge2 {
+      position: absolute; left: -10px; top: 70px;
+      background: linear-gradient(135deg, #2551A4, #1B3A7C);
+      color: white; padding: 0.85rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(37,81,164,0.45), 0 0 24px rgba(74,122,239,0.3);
+      animation: float 7s ease-in-out infinite;
+    }
+    .orb-badge2 strong {
+      display: block; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 700; line-height: 1;
+    }
+    .orb-badge2 span { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.9rem 2rem; background: var(--electric); color: white;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 24px rgba(74,122,239,0.45);
+      animation: pulseCTA 3s ease-in-out infinite;
+    }
+    @keyframes pulseCTA {
+      0%,100% { box-shadow: 0 0 24px rgba(74,122,239,0.45); }
+      50%      { box-shadow: 0 0 40px rgba(74,122,239,0.7); }
+    }
+    .btn-primary:hover { background: #3A6FEE; transform: translateY(-2px); box-shadow: 0 0 40px rgba(74,122,239,0.7); animation: none; }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.9rem 2rem; background: transparent; color: rgba(255,255,255,0.75);
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.22); cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.55); color: white; background: rgba(255,255,255,0.05); }
+    .btn-ghost:focus-visible { outline: 1px solid white; outline-offset: 3px; }
+
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.9rem 2rem; background: var(--neon-orange); color: white;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 24px rgba(255,139,58,0.35);
+    }
+    .btn-orange:hover { background: #E87A2E; transform: translateY(-2px); box-shadow: 0 0 36px rgba(255,139,58,0.55); }
+    .btn-orange:active { transform: translateY(0); }
+    .btn-orange:focus-visible { outline: 2px solid var(--neon-orange); outline-offset: 3px; }
+
+    /* ══════════════════════════════════
+       TRUST BAR
+    ══════════════════════════════════ */
+    .trust-bar {
+      position: relative; z-index: 1;
+      background: rgba(37,81,164,0.1);
+      border-top: 1px solid rgba(74,122,239,0.2);
+      border-bottom: 1px solid rgba(74,122,239,0.2);
+      padding: 1.25rem 2rem; overflow: hidden;
+    }
+    .trust-bar::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(74,122,239,0.08) 50%, transparent 100%);
+      animation: shimmer 5s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .trust-track {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 0; position: relative; z-index: 1;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: var(--gold); padding: 0.3rem 2.25rem;
+      border-right: 1px solid rgba(74,122,239,0.15); white-space: nowrap;
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item svg { flex-shrink: 0; }
+    .trust-item span { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    /* ══════════════════════════════════
+       SHARED
+    ══════════════════════════════════ */
+    section { padding: 7rem 2rem; position: relative; z-index: 1; }
+    .si { max-width: 1200px; margin: 0 auto; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    .eyebrow::before {
+      content: ''; display: inline-block; width: 18px; height: 1px;
+      background: var(--gold); opacity: 0.55;
+    }
+    .sh {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700;
+      line-height: 1.1; letter-spacing: -0.02em; color: white;
+    }
+    .rule { width: 2.5rem; height: 1px; background: linear-gradient(to right, var(--electric), transparent); margin: 1.4rem 0; }
+    .rule-c { margin: 1.4rem auto; background: linear-gradient(to right, transparent, var(--electric), transparent); }
+    .rule-orange { background: linear-gradient(to right, transparent, var(--neon-orange), transparent); }
+
+    /* ══════════════════════════════════
+       PRODUCTS
+    ══════════════════════════════════ */
+    #products { background: var(--bg-2); }
+    .products-header { text-align: center; margin-bottom: 3.5rem; }
+    .product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .product-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      overflow: hidden; position: relative; cursor: pointer;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+    }
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 40px rgba(74,122,239,0.15);
+      border-color: rgba(74,122,239,0.4);
+    }
+    .product-card:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+    /* Animated gradient top line */
+    .product-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--electric), var(--neon-orange), var(--gold), var(--electric));
+      background-size: 300% 100%;
+      animation: gradSlide 4s ease infinite; transform: scaleX(0);
+      transform-origin: left; transition: transform 0.35s ease;
+    }
+    .product-card:hover::before { transform: scaleX(1); }
+    @keyframes gradSlide {
+      0%,100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--neon-orange); color: white;
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem; z-index: 2;
+      box-shadow: 0 0 16px rgba(255,139,58,0.4);
+    }
+    .product-img {
+      height: 260px; background: rgba(5,13,30,0.9);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(0.8); }
+    .product-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(3,8,16,0.85) 0%, transparent 55%);
+    }
+    .product-body { padding: 1.5rem; }
+    .product-body h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+      margin-bottom: 0.4rem; color: white;
+    }
+    .product-body p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 1rem; }
+    .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: white; }
+    .product-price-orig { font-size: 0.78rem; color: var(--text-dim); text-decoration: line-through; margin-left: 0.35rem; }
+    .product-btn {
+      display: inline-flex; align-items: center; padding: 0.5rem 1rem;
+      background: var(--electric); color: white;
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 14px rgba(74,122,239,0.3);
+    }
+    .product-btn:hover { background: #3A6FEE; transform: translateY(-1px); box-shadow: 0 0 22px rgba(74,122,239,0.5); }
+    .product-btn:active { transform: translateY(0); }
+    .product-btn:focus-visible { outline: 2px solid var(--electric); outline-offset: 3px; }
+
+    /* ══════════════════════════════════
+       STORY
+    ══════════════════════════════════ */
+    #story { background: var(--bg); }
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5rem; align-items: center; }
+    .story-visual { position: relative; }
+    .story-img-wrap {
+      width: 100%; aspect-ratio: 4/5; overflow: hidden;
+      position: relative; border: 1px solid var(--glass-border);
+    }
+    .story-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.65) saturate(0.75);
+      transition: transform 0.8s ease, filter 0.8s ease;
+    }
+    .story-img-wrap:hover img { transform: scale(1.04); filter: brightness(0.75) saturate(0.9); }
+    /* Blue-orange color treatment */
+    .story-img-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(37,81,164,0.25) 0%, rgba(212,130,42,0.12) 100%);
+      mix-blend-mode: color; pointer-events: none;
+    }
+    .story-badge {
+      position: absolute; right: -1.5rem; bottom: 2rem;
+      background: var(--electric); color: white; padding: 1.5rem 1.75rem;
+      box-shadow: 0 12px 40px rgba(74,122,239,0.45), 0 0 32px rgba(74,122,239,0.25);
+    }
+    .story-badge-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 700;
+      line-height: 1; display: block;
+    }
+    .story-badge-label { font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; display: block; margin-top: 0.25rem; }
+    .story-body { font-size: 0.93rem; line-height: 2.05; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .story-flags { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+    .story-flag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.63rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 0.5rem 0.9rem; transition: border-color 0.2s, color 0.2s;
+    }
+    .story-flag:hover { border-color: rgba(74,122,239,0.35); color: white; }
+
+    /* ══════════════════════════════════
+       FOUNDERS
+    ══════════════════════════════════ */
+    #founders { background: var(--bg-2); }
+    .founders-header { text-align: center; margin-bottom: 4rem; }
+    .founders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
+
+    .founder-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      overflow: hidden; position: relative;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .founder-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(74,122,239,0.38);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 40px rgba(74,122,239,0.12);
+    }
+    /* Animated gradient top bar */
+    .founder-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--electric), var(--neon-orange), var(--gold), var(--electric));
+      background-size: 300% 100%; animation: gradSlide 3.5s ease infinite;
+    }
+    .founder-photo {
+      width: 100%; aspect-ratio: 3/2; overflow: hidden;
+      position: relative; background: var(--bg-3);
+    }
+    .founder-photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+      filter: brightness(0.7) saturate(0.6);
+      transition: transform 0.7s ease, filter 0.7s ease;
+    }
+    .founder-card:hover .founder-photo img { transform: scale(1.04); filter: brightness(0.8) saturate(0.7); }
+    .founder-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(3,8,16,0.9) 0%, rgba(3,8,16,0.3) 50%, transparent 100%),
+        linear-gradient(135deg, rgba(37,81,164,0.2) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .founder-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.25rem; background: linear-gradient(135deg, rgba(37,81,164,0.12), rgba(74,122,239,0.04));
+    }
+    .founder-placeholder-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(74,122,239,0.1); border: 1px solid rgba(74,122,239,0.25);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .founder-photo-placeholder p {
+      font-size: 0.6rem; letter-spacing: 0.2em; color: var(--text-dim);
+      text-transform: uppercase; text-align: center; max-width: 160px;
+    }
+    .founder-body { padding: 1.75rem 2rem 2.25rem; }
+    .founder-role {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+    }
+    .founder-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700;
+      color: white; margin-bottom: 1rem; line-height: 1.1;
+    }
+    .founder-bio { font-size: 0.84rem; line-height: 1.95; color: var(--text-muted); }
+
+    /* Founders signature quote */
+    .founders-quote {
+      max-width: 820px; margin: 0 auto; text-align: center;
+      padding: 3rem 3.5rem; background: var(--glass); border: 1px solid var(--glass-border);
+      position: relative; overflow: hidden;
+    }
+    .founders-quote::before {
+      content: '"'; font-family: 'Cormorant Garamond', serif; font-size: 10rem;
+      line-height: 0.8; color: var(--electric); opacity: 0.1;
+      position: absolute; top: 1.5rem; left: 1rem; pointer-events: none;
+    }
+    /* Subtle glow effect on quote box */
+    .founders-quote::after {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 60%; height: 80%;
+      background: radial-gradient(ellipse, rgba(74,122,239,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .founders-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem); font-style: italic; line-height: 1.85;
+      color: rgba(255,255,255,0.82); position: relative; z-index: 1;
+    }
+    .founders-quote cite {
+      display: block; margin-top: 1.75rem; font-style: normal;
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); position: relative; z-index: 1;
+    }
+
+    /* ══════════════════════════════════
+       PROCESS
+    ══════════════════════════════════ */
+    #process { background: var(--bg); }
+    .process-header { text-align: center; margin-bottom: 4.5rem; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 0; position: relative;
+    }
+    /* Glowing connector line */
+    .process-grid::before {
+      content: ''; position: absolute; top: 27px; left: 12.5%; right: 12.5%; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(74,122,239,0.5), var(--electric), rgba(74,122,239,0.5), transparent);
+      pointer-events: none;
+      box-shadow: 0 0 8px rgba(74,122,239,0.3);
+    }
+    .process-step { padding: 0 1.5rem; text-align: center; }
+    .process-num-wrap {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(74,122,239,0.1); border: 1px solid rgba(74,122,239,0.35);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.75rem; position: relative; z-index: 1;
+      box-shadow: 0 0 20px rgba(74,122,239,0.2);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .process-step:hover .process-num-wrap {
+      border-color: rgba(74,122,239,0.6);
+      box-shadow: 0 0 30px rgba(74,122,239,0.4);
+    }
+    .process-num { font-size: 0.95rem; font-weight: 800; color: var(--electric); letter-spacing: 0.05em; }
+    .process-step h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600;
+      color: white; margin-bottom: 0.6rem;
+    }
+    .process-step p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.9; }
+
+    /* ══════════════════════════════════
+       BENEFITS
+    ══════════════════════════════════ */
+    #benefits { background: var(--bg-2); }
+    .benefits-header { text-align: center; margin-bottom: 4rem; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .benefit-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 2.75rem 2.25rem; position: relative; overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 0 32px rgba(74,122,239,0.1);
+      border-color: rgba(74,122,239,0.35);
+    }
+    .benefit-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--electric), transparent);
+      transform: scaleX(0); transform-origin: center; transition: transform 0.4s ease;
+    }
+    .benefit-card:hover::before { transform: scaleX(1); }
+    .benefit-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 5.5rem; font-weight: 700;
+      color: rgba(74,122,239,0.05); line-height: 1;
+      position: absolute; top: 0.75rem; right: 1.5rem;
+    }
+    .benefit-icon {
+      width: 50px; height: 50px; background: rgba(74,122,239,0.1);
+      border: 1px solid rgba(74,122,239,0.25);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+      transition: box-shadow 0.3s;
+    }
+    .benefit-card:hover .benefit-icon { box-shadow: 0 0 16px rgba(74,122,239,0.3); }
+    .benefit-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600;
+      margin-bottom: 0.75rem; color: white;
+    }
+    .benefit-card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.95; }
+
+    /* ══════════════════════════════════
+       VIDEO
+    ══════════════════════════════════ */
+    #video {
+      background: var(--bg); padding: 7rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    #video::before {
+      content: ''; position: absolute; top: -30%; right: -15%; width: 65%; height: 200%;
+      background: radial-gradient(ellipse, rgba(255,139,58,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #video::after {
+      content: ''; position: absolute; bottom: -30%; left: -15%; width: 65%; height: 200%;
+      background: radial-gradient(ellipse, rgba(74,122,239,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .video-header { text-align: center; margin-bottom: 3.5rem; position: relative; z-index: 1; }
+    .video-frame {
+      position: relative; z-index: 1; max-width: 900px; margin: 0 auto;
+      aspect-ratio: 16/9; background: var(--glass); border: 1px solid var(--glass-border);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.55), 0 0 60px rgba(74,122,239,0.1);
+    }
+    .video-frame iframe { width: 100%; height: 100%; border: none; }
+
+    /* ══════════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════════ */
+    #testimonials { background: var(--bg-2); }
+    .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .testimonial-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      padding: 2rem 1.75rem; position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(74,122,239,0.3); transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4), 0 0 24px rgba(74,122,239,0.08);
+    }
+    .stars { display: flex; gap: 0.2rem; margin-bottom: 1rem; }
+    .stars span { color: var(--gold); font-size: 0.9rem; }
+    .testimonial-card blockquote {
+      font-size: 0.86rem; line-height: 1.95; color: var(--text-muted);
+      font-style: italic; margin-bottom: 1.25rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .t-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(74,122,239,0.15); border: 1px solid rgba(74,122,239,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600;
+      color: var(--electric); flex-shrink: 0;
+    }
+    .t-name { font-size: 0.78rem; font-weight: 700; color: white; }
+    .t-loc  { font-size: 0.7rem; color: var(--text-dim); }
+
+    /* ══════════════════════════════════
+       FAQ
+    ══════════════════════════════════ */
+    #faq { background: var(--bg); }
+    .faq-header { text-align: center; margin-bottom: 3.5rem; }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid rgba(74,122,239,0.12); }
+    .faq-item:first-child { border-top: 1px solid rgba(74,122,239,0.12); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 0; gap: 1rem; text-align: left;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;
+      color: rgba(255,255,255,0.78); transition: color 0.2s;
+    }
+    .faq-q:hover { color: white; }
+    .faq-q:focus-visible { outline: 1px solid var(--electric); outline-offset: 2px; }
+    .faq-icon {
+      width: 22px; height: 22px; border: 1px solid rgba(74,122,239,0.35); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      color: var(--electric); transition: background 0.2s, transform 0.3s, box-shadow 0.2s;
+      font-size: 0.85rem;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--electric); color: white; transform: rotate(45deg);
+      box-shadow: 0 0 14px rgba(74,122,239,0.45);
+    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-a-inner { padding-bottom: 1.25rem; font-size: 0.87rem; color: var(--text-muted); line-height: 1.95; }
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    /* ══════════════════════════════════
+       CTA / NEWSLETTER
+    ══════════════════════════════════ */
+    #cta { background: var(--bg-2); padding: 7rem 2rem; position: relative; overflow: hidden; }
+    #cta::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 70%; height: 300%;
+      background: radial-gradient(ellipse, rgba(37,81,164,0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    #cta::after {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(74,122,239,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,122,239,0.06) 1px, transparent 1px);
+      background-size: 64px 64px; pointer-events: none;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+    .cta-body { font-size: 0.93rem; line-height: 1.95; color: var(--text-muted); margin: 1.5rem 0 2.5rem; }
+    .email-row { display: flex; max-width: 460px; margin: 0 auto; }
+    .email-row input {
+      flex: 1; min-width: 0; padding: 0.9rem 1.25rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(74,122,239,0.25);
+      border-right: none; color: white; font-family: 'Syne', sans-serif;
+      font-size: 0.85rem; outline: none; transition: border-color 0.2s;
+    }
+    .email-row input::placeholder { color: rgba(255,255,255,0.28); }
+    .email-row input:focus { border-color: rgba(74,122,239,0.5); }
+    .email-row .btn-white {
+      padding: 0.9rem 1.5rem; background: var(--electric); color: white;
+      font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px rgba(74,122,239,0.35);
+    }
+    .email-row .btn-white:hover { background: #3A6FEE; box-shadow: 0 0 32px rgba(74,122,239,0.55); }
+    .email-row .btn-white:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+    .cta-fine { font-size: 0.67rem; color: var(--text-dim); margin-top: 1rem; }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: var(--bg); border-top: 1px solid rgba(74,122,239,0.1);
+      padding: 5rem 2rem 2.5rem; color: var(--text-muted);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 3.5rem; margin-bottom: 3.5rem; }
+    .footer-brand img {
+      height: 46px; width: auto; margin-bottom: 1.5rem; display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(74,122,239,0.4));
+      opacity: 0.82;
+    }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.95; max-width: 260px; }
+    .footer-socials { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link {
+      width: 34px; height: 34px; border: 1px solid rgba(74,122,239,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .social-link:hover { border-color: var(--electric); color: var(--electric); box-shadow: 0 0 12px rgba(74,122,239,0.3); }
+    .social-link:focus-visible { outline: 1px solid var(--electric); outline-offset: 2px; }
+    .footer-col h4 {
+      color: rgba(255,255,255,0.65); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-col a:hover { color: white; }
+    .footer-col a:focus-visible { outline: 1px solid var(--electric); outline-offset: 2px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(74,122,239,0.1); padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.78rem; }
+    .footer-legal { display: flex; gap: 1.75rem; }
+    .footer-legal a { color: var(--text-dim); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--text-muted); }
+
+    /* ══════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-inner { gap: 3rem; }
+      .orb-ring { width: 380px; height: 380px; }
+      .orb-inner img { width: 280px; height: 280px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { order: -1; }
+      .hero-sub { margin: 0 auto 2.75rem; }
+      .hero-actions { justify-content: center; }
+      .hero-eyebrow { justify-content: center; }
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .story-badge { right: 0; }
+      .founders-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .process-grid::before { display: none; }
+      .testimonial-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: block; }
+      section { padding: 5rem 1.5rem; }
+      .orb-ring { width: 300px; height: 300px; }
+      .orb-inner img { width: 220px; height: 220px; }
+      .orb-badge, .orb-badge2 { display: none; }
+      .product-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .trust-item { padding: 0.3rem 1.25rem; }
+      .email-row { flex-direction: column; }
+      .email-row input { border-right: 1px solid rgba(74,122,239,0.25); border-bottom: none; }
+      .founders-quote { padding: 2rem 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════ -->
+<header id="nav" role="banner">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" aria-label="Juba Farms home">
+      <img src="./Untitled_design_20.png.webp" alt="Juba Farms" />
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#founders">Founders</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="#products" class="nav-cta nav-cta-desktop">Shop Now →</a>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <a href="#products" onclick="closeMobileMenu()">Shop</a>
+  <a href="#story" onclick="closeMobileMenu()">Our Story</a>
+  <a href="#founders" onclick="closeMobileMenu()">Founders</a>
+  <a href="#benefits" onclick="closeMobileMenu()">Benefits</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#products" class="btn-primary" style="justify-content:center;margin-top:.5rem" onclick="closeMobileMenu()">Shop Now →</a>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO — Full-screen video background
+══════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-h1">
+
+  <!-- Pulsing stars canvas -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- YouTube video -->
+  <div class="hero-video-bg" aria-hidden="true">
+    <iframe
+      src="https://www.youtube.com/embed/nXaKaNSVrrU?autoplay=1&mute=1&loop=1&playlist=nXaKaNSVrrU&controls=0&modestbranding=1&rel=0&iv_load_policy=3&showinfo=0&vq=hd1080&hd=1&enablejsapi=1"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <!-- Cinematic overlays -->
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-fade-bottom" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <!-- Left: Copy -->
+    <div>
+      <p class="hero-eyebrow">A Traditional Superfood</p>
+      <h1 class="hero-h1" id="hero-h1">
+        Pure Camel Milk.<br>
+        <em>Delivered Fresh.</em>
+      </h1>
+      <p class="hero-sub">
+        The same smooth taste you know, packed with natural benefits you can feel. Pasture-raised, hormone-free, and shipped straight to your door from our farm in the U.S.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">Shop Now →</a>
+        <a href="#story" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+
+    <!-- Right: Orb -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orb-ring">
+        <div class="orb-ring-border"></div>
+        <div class="orb-ring-inner"></div>
+        <div class="orb-inner">
+          <img src="./Untitled_design_20.png.webp" alt="Juba Farms camel milk" />
+        </div>
+      </div>
+
+      <div class="orb-badge">
+        <div class="orb-badge-icon">
+          <svg width="18" height="18" fill="none" stroke="var(--electric)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="orb-badge-text">
+          <strong>No Hormones</strong>
+          <span>100% Natural</span>
+        </div>
+      </div>
+
+      <div class="orb-badge2">
+        <strong>100%</strong>
+        <span>Pasture Raised</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TRUST BAR
+══════════════════════════════════════════════ -->
+<div class="trust-bar" role="region" aria-label="Quality certifications">
+  <div class="trust-track">
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Non-GMO</span>
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>No Hormones</span>
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Pasture Raised</span>
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Bean Free</span>
+    </div>
+    <div class="trust-item">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Corn Free</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     PRODUCTS
+══════════════════════════════════════════════ -->
+<section id="products">
+  <div class="si">
+    <div class="products-header reveal">
+      <p class="eyebrow" style="justify-content:center">Best Sellers</p>
+      <h2 class="sh">Fresh From Our Farm</h2>
+      <div class="rule rule-c"></div>
+    </div>
+
+    <div class="product-grid">
+      <article class="product-card reveal" tabindex="0">
+        <div class="product-badge">Most Popular</div>
+        <div class="product-img">
+          <img src="https://placehold.co/480x520/050d1e/4A8EFF?text=Camel+Milk+16oz" alt="Fresh Camel Milk 16 oz" />
+        </div>
+        <div class="product-body">
+          <h3>Fresh Camel Milk — 16 oz</h3>
+          <p>Our flagship raw camel milk in the perfect size for individuals. Smooth, clean, and loaded with natural goodness.</p>
+          <div class="product-price-row">
+            <div><span class="product-price">$18</span><span class="product-price-orig">$22</span></div>
+            <button class="product-btn" aria-label="Add 16 oz camel milk to cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" style="transition-delay:.1s" tabindex="0">
+        <div class="product-img">
+          <img src="https://placehold.co/480x520/050d1e/4A8EFF?text=Camel+Milk+1L" alt="Fresh Camel Milk 1 Liter" />
+        </div>
+        <div class="product-body">
+          <h3>Fresh Camel Milk — 1 Liter</h3>
+          <p>Family-sized and great value. Ideal for daily use in smoothies, coffees, or recipes.</p>
+          <div class="product-price-row">
+            <div><span class="product-price">$32</span><span class="product-price-orig">$40</span></div>
+            <button class="product-btn" aria-label="Add 1 liter camel milk to cart">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal" style="transition-delay:.2s" tabindex="0">
+        <div class="product-badge" style="background:var(--electric);box-shadow:0 0 16px rgba(74,122,239,0.5)">Save 20%</div>
+        <div class="product-img">
+          <img src="https://placehold.co/480x520/050d1e/FF8B3A?text=Subscribe+%26+Save" alt="Camel Milk Subscription" />
+        </div>
+        <div class="product-body">
+          <h3>Subscribe &amp; Save</h3>
+          <p>Never run out. Choose weekly or bi-weekly delivery and save 20% on every order, always.</p>
+          <div class="product-price-row">
+            <div><span class="product-price" style="color:var(--electric)">From $14</span><span class="product-price-orig">/bottle</span></div>
+            <button class="product-btn" style="background:var(--neon-orange);box-shadow:0 0 14px rgba(255,139,58,0.35)" aria-label="Subscribe for camel milk">Subscribe</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     STORY
+══════════════════════════════════════════════ -->
+<section id="story">
+  <div class="si">
+    <div class="story-grid">
+      <div class="story-visual reveal">
+        <div class="story-img-wrap">
+          <img src="https://images.unsplash.com/photo-1553983658-0d7afeb5c53f?w=1000&q=80" alt="Camel on open pasture at Juba Farms" />
+        </div>
+        <div class="story-badge" aria-hidden="true">
+          <span class="story-badge-num" id="pct-counter">100%</span>
+          <span class="story-badge-label">Made in the U.S.</span>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.12s">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="sh">A Traditional<br>Superfood, Reimagined.</h2>
+        <div class="rule"></div>
+        <p class="story-body">
+          Camel milk has been treasured for thousands of years across the Arabian Peninsula, North Africa, and the Horn of Africa — revered for its remarkable nutritional profile and healing properties passed down through generations.
+        </p>
+        <p class="story-body">
+          At Juba Farms, we bring this ancient tradition home. Our camels roam freely on open American pastures, eating a natural diet free from hormones, GMOs, and fillers. Every bottle is a direct connection to that time-honored legacy — now available fresh, delivered to your door.
+        </p>
+
+        <div class="story-flags">
+          <span class="story-flag">
+            <svg width="13" height="13" fill="none" stroke="var(--electric)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Family Owned
+          </span>
+          <span class="story-flag">
+            <svg width="13" height="13" fill="none" stroke="var(--electric)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            U.S. Farm
+          </span>
+          <span class="story-flag">
+            <svg width="13" height="13" fill="none" stroke="var(--electric)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Direct Delivery
+          </span>
+          <span class="story-flag">
+            <svg width="13" height="13" fill="none" stroke="var(--electric)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Ethically Raised
+          </span>
+        </div>
+
+        <div style="margin-top:2.5rem">
+          <a href="#video" class="btn-orange">Watch Our Story →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOUNDERS
+══════════════════════════════════════════════ -->
+<section id="founders">
+  <div class="si">
+    <div class="founders-header reveal">
+      <p class="eyebrow" style="justify-content:center">The People Behind It</p>
+      <h2 class="sh">Meet the Founders</h2>
+      <div class="rule rule-c"></div>
+      <p style="font-size:0.9rem;color:var(--text-muted);max-width:580px;margin:0 auto;line-height:1.9;margin-top:1rem">
+        Two brothers from a culture where camel milk was as common as morning coffee — who decided America deserved the same.
+      </p>
+    </div>
+
+    <div class="founders-grid">
+      <!-- Ahmed -->
+      <div class="founder-card reveal">
+        <div class="founder-photo">
+          <div class="founder-photo-placeholder">
+            <div class="founder-placeholder-icon">
+              <svg width="38" height="38" fill="none" stroke="var(--electric)" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <p>Replace with photo<br>of Ahmed</p>
+          </div>
+        </div>
+        <div class="founder-body">
+          <p class="founder-role">Co-Founder &amp; Farm Director</p>
+          <h3 class="founder-name">Ahmed</h3>
+          <p class="founder-bio">
+            Ahmed oversees every aspect of the farm — from the health and welfare of the camels to the quality standards that make Juba Farms' milk unlike anything else on the market. Growing up in East Africa, camel milk was as natural as breathing. He built the farm to give that back to his community in America.
+          </p>
+        </div>
+      </div>
+
+      <!-- Abdiasis -->
+      <div class="founder-card reveal" style="transition-delay:.12s">
+        <div class="founder-photo">
+          <div class="founder-photo-placeholder">
+            <div class="founder-placeholder-icon">
+              <svg width="38" height="38" fill="none" stroke="var(--electric)" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.6"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <p>Replace with photo<br>of Abdiasis</p>
+          </div>
+        </div>
+        <div class="founder-body">
+          <p class="founder-role">Co-Founder &amp; Operations</p>
+          <h3 class="founder-name">Abdiasis</h3>
+          <p class="founder-bio">
+            Abdiasis built the systems that make Juba Farms reliable — logistics, customer relationships, and delivery that puts fresh camel milk at your door without compromise. His mission is simple: everyone who grew up knowing camel milk, and everyone discovering it for the first time, deserves the real thing.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Origin quote -->
+    <div class="founders-quote reveal" style="transition-delay:.2s">
+      <blockquote>
+        "We grew up drinking camel milk every morning — it was as ordinary as breakfast could be. When we came to America and couldn't find it, we didn't look for a substitute. We built the farm ourselves. Juba Farms is our way of bringing home to everyone."
+      </blockquote>
+      <cite>— Ahmed &amp; Abdiasis, Founders of Juba Farms</cite>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PROCESS
+══════════════════════════════════════════════ -->
+<section id="process">
+  <div class="si">
+    <div class="process-header reveal">
+      <p class="eyebrow" style="justify-content:center">How It Works</p>
+      <h2 class="sh">From Our Farm to Your Door</h2>
+      <div class="rule rule-c rule-orange"></div>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step reveal" style="transition-delay:.05s">
+        <div class="process-num-wrap" aria-hidden="true"><span class="process-num">01</span></div>
+        <h3>Order Received</h3>
+        <p>Place your order online. We confirm same-day so your fresh milk is planned and prioritised.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.15s">
+        <div class="process-num-wrap" aria-hidden="true"><span class="process-num">02</span></div>
+        <h3>To the Farm</h3>
+        <p>Our camels are milked fresh. Each batch is tested and handled with the highest care standards.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.25s">
+        <div class="process-num-wrap" aria-hidden="true"><span class="process-num">03</span></div>
+        <h3>Boxed &amp; Ready</h3>
+        <p>Packed in insulated coolers with dry ice to ensure your milk arrives perfectly fresh.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:.35s">
+        <div class="process-num-wrap" aria-hidden="true"><span class="process-num">04</span></div>
+        <h3>Happy Customer</h3>
+        <p>You receive pure, fresh camel milk at your door — ready to drink and enjoy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     BENEFITS
+══════════════════════════════════════════════ -->
+<section id="benefits">
+  <div class="si">
+    <div class="benefits-header reveal">
+      <p class="eyebrow" style="justify-content:center">Why Camel Milk</p>
+      <h2 class="sh">Nature's Most Complete Milk</h2>
+      <div class="rule rule-c"></div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-num" aria-hidden="true">01</span>
+        <div class="benefit-icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" stroke="var(--electric)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Nutrient Rich</h3>
+        <p>Packed with vitamins C, B1, B2, B12, and minerals like calcium, iron, and zinc — naturally higher concentrations than cow's milk.</p>
+      </div>
+
+      <div class="benefit-card reveal" style="transition-delay:.1s">
+        <span class="benefit-num" aria-hidden="true">02</span>
+        <div class="benefit-icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" stroke="var(--electric)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Digestive Health</h3>
+        <p>Naturally lower in lactose and easier to digest. Many who are lactose intolerant find camel milk far gentler on the gut.</p>
+      </div>
+
+      <div class="benefit-card reveal" style="transition-delay:.2s">
+        <span class="benefit-num" aria-hidden="true">03</span>
+        <div class="benefit-icon" aria-hidden="true">
+          <svg width="24" height="24" fill="none" stroke="var(--electric)" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Anti-Inflammatory</h3>
+        <p>Rich in lactoferrin and immunoglobulins with natural anti-inflammatory properties. Trusted for centuries to support overall wellness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     VIDEO
+══════════════════════════════════════════════ -->
+<section id="video">
+  <div class="video-header reveal">
+    <p class="eyebrow" style="justify-content:center">Watch &amp; Learn</p>
+    <h2 class="sh">See the Farm in Action</h2>
+    <div class="rule rule-c rule-orange"></div>
+  </div>
+
+  <div class="video-frame reveal" style="transition-delay:.12s" role="region" aria-label="Juba Farms video">
+    <iframe
+      src="https://www.youtube.com/embed/nXaKaNSVrrU?modestbranding=1&rel=0&iv_load_policy=3&showinfo=0&color=white"
+      style="width:100%;height:100%;border:none;"
+      allowfullscreen
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+    </iframe>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="si">
+    <div class="testimonials-header reveal">
+      <p class="eyebrow" style="justify-content:center">Reviews</p>
+      <h2 class="sh">What Our Customers Say</h2>
+      <div class="rule rule-c"></div>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <blockquote>"I've been drinking camel milk for months and the difference is remarkable. The taste is clean, mild, and nothing like I expected. My digestion has improved significantly."</blockquote>
+        <div class="testimonial-author">
+          <div class="t-avatar" aria-hidden="true">S</div>
+          <div><div class="t-name">Sarah M.</div><div class="t-loc">Houston, TX</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.1s">
+        <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <blockquote>"As someone lactose intolerant, this has been a game changer. Juba Farms delivers consistently fresh and the packaging is always perfect. Subscribing was the best decision."</blockquote>
+        <div class="testimonial-author">
+          <div class="t-avatar" style="background:rgba(74,122,239,0.2);color:var(--electric)" aria-hidden="true">A</div>
+          <div><div class="t-name">Ahmed K.</div><div class="t-loc">Minneapolis, MN</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal" style="transition-delay:.2s">
+        <div class="stars" aria-label="5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <blockquote>"I bought this for my son who has dietary sensitivities. He absolutely loves it and handles it better than any other milk. Quality is outstanding, and shipping is always fast."</blockquote>
+        <div class="testimonial-author">
+          <div class="t-avatar" style="background:rgba(255,139,58,0.15);color:var(--neon-orange)" aria-hidden="true">F</div>
+          <div><div class="t-name">Fatima H.</div><div class="t-loc">Dallas, TX</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="si">
+    <div class="faq-header reveal">
+      <p class="eyebrow" style="justify-content:center">FAQ</p>
+      <h2 class="sh">Common Questions</h2>
+      <div class="rule rule-c"></div>
+    </div>
+
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          What does camel milk taste like?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">Camel milk has a mild, slightly salty, and smooth taste. Many describe it as cleaner and less heavy than cow's milk. It's naturally refreshing — most customers are pleasantly surprised on their first sip.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          Is it safe for people who are lactose intolerant?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">Camel milk contains significantly less lactose than cow's milk and has a different protein structure, making it much easier to digest. Many lactose-intolerant individuals tolerate it well, though individual responses vary.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          How is the milk shipped and how long does it stay fresh?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">All orders ship in insulated coolers with dry ice to maintain temperature throughout transit. Once received, keep refrigerated and consume within 7–10 days. Frozen milk lasts up to 6 months.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          Where are your camels raised?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">Our camels are raised right here in the United States on open pasture land. They are 100% pasture-raised on a natural diet, free from GMOs, hormones, antibiotics, corn, and soy fillers.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          Why is camel milk more expensive than cow's milk?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">Camels produce significantly less milk than cows — about 3–6 liters per day versus 30+ for a dairy cow. Combined with the cost of pasture-raising and careful handling, the price reflects the rarity and quality of this superfood.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          Do you offer wholesale or bulk pricing?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" role="region">
+          <div class="faq-a-inner">Yes! We work with health food stores, restaurants, and wellness practitioners. Contact us directly for wholesale inquiries and we'll set up a custom arrangement that works for your volume needs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CTA / NEWSLETTER
+══════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <p class="eyebrow" style="justify-content:center">Stay Connected</p>
+    <h2 class="sh">Get 10% Off Your First Order</h2>
+    <p class="cta-body">
+      Join our newsletter and receive an exclusive discount, farm updates, health tips, and early access to new products — delivered straight to your inbox.
+    </p>
+    <form class="email-row" onsubmit="handleSubscribe(event)" aria-label="Newsletter signup">
+      <label for="sub-email" style="position:absolute;opacity:0;pointer-events:none;">Email address</label>
+      <input id="sub-email" type="email" placeholder="Your email address" autocomplete="email" required />
+      <button type="submit" class="btn-white">Subscribe →</button>
+    </form>
+    <p class="cta-fine">No spam. Unsubscribe at any time.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="./Untitled_design_20.png.webp" alt="Juba Farms" />
+        <p>Pure camel milk, ethically raised and freshly delivered from our U.S. farm to your table. A traditional superfood for modern wellness.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jubafarms/" class="social-link" aria-label="Juba Farms on Instagram" target="_blank" rel="noopener">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Juba Farms on Facebook">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Juba Farms on TikTok">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Shop links">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#products">16 oz Bottle</a></li>
+          <li><a href="#products">1 Liter Bottle</a></li>
+          <li><a href="#products">Subscribe &amp; Save</a></li>
+          <li><a href="#products">Pet Camel Milk</a></li>
+          <li><a href="#products">Wholesale</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#founders">Meet the Founders</a></li>
+          <li><a href="#benefits">Benefits</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Help links">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Juba Farms. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════ -->
+<script>
+  /* ── STARS CANVAS ── */
+  (function() {
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let raf;
+
+    function resize() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      resize();
+      stars = Array.from({ length: 160 }, () => ({
+        x:     Math.random() * canvas.width,
+        y:     Math.random() * canvas.height,
+        r:     0.4 + Math.random() * 1.4,
+        alpha: Math.random(),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.004 + Math.random() * 0.008,
+        gold:  Math.random() > 0.82,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.phase += s.speed;
+        const a = (Math.sin(s.phase) * 0.35 + 0.5) * s.alpha * 0.85;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.gold
+          ? `rgba(232,199,128,${a})`
+          : `rgba(74,122,239,${a})`;
+        ctx.fill();
+      });
+      raf = requestAnimationFrame(draw);
+    }
+
+    initStars();
+    draw();
+    window.addEventListener('resize', initStars, { passive: true });
+
+    /* Stop animating when hero is scrolled out to save resources */
+    const hero = document.querySelector('.hero');
+    const heroObserver = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!raf) { draw(); }
+      } else {
+        cancelAnimationFrame(raf);
+        raf = null;
+      }
+    });
+    heroObserver.observe(hero);
+  })();
+
+  /* ── SCROLL REVEAL ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── NAV SCROLL STATE ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── MOBILE MENU ── */
+  function toggleMenu(btn) {
+    const menu = document.getElementById('mobile-menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.querySelector('.hamburger').setAttribute('aria-expanded', 'false');
+  }
+
+  /* ── FAQ ACCORDION ── */
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  /* ── NEWSLETTER ── */
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-white');
+    btn.textContent = 'Subscribed ✓';
+    btn.style.background = '#2551A4';
+    btn.style.boxShadow = '0 0 24px rgba(37,81,164,0.5)';
+    btn.disabled = true;
+  }
+
+  /* ── HERO GRADIENT TEXT CYCLING ── */
+  /* Hero em already animated via CSS gradText keyframe */
+
+  /* ── ORB IMAGE: blend logo into dark background ── */
+  /* Logo uses filter:drop-shadow in CSS — already futuristic */
+</script>
+</body>
+</html>
